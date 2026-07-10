@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+
+@theme {
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "Outfit", sans-serif;
+  
+  --color-gold-50: #fbf8eb;
+  --color-gold-100: #f5edcb;
+  --color-gold-200: #eadb97;
+  --color-gold-300: #dcc25a;
+  --color-gold-400: #cfa82f;
+  --color-gold-500: #af851a;
+  --color-gold-600: #936712;
+  --color-gold-700: #764b10;
+  --color-gold-800: #623d12;
+  --color-gold-900: #543413;
+  --color-gold-950: #301b07;
+
+  --color-bronze-500: #a87c53;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050505;
+    color: #f3f4f6;
+    overflow-x: hidden;
+  }
+  
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-color: #050505;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #af851a;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.7) 0%, rgba(5, 5, 5, 0.8) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(175, 133, 26, 0.15);
+}
+
+/* Luxury highlights */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5edcb 0%, #cfa82f 50%, #af851a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
