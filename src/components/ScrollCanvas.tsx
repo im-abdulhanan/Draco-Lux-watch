@@ -46,6 +46,19 @@ export const ScrollCanvas: React.FC<ScrollCanvasProps> = ({
   const targetFrameRef = useRef<number>(startFrame);
   const animationFrameId = useRef<number | null>(null);
   const isDestroyed = useRef<boolean>(false);
+  const dragonImgRef = useRef<HTMLImageElement | null>(null);
+
+  // Preload the cover dragon logo to mask watermarks
+  useEffect(() => {
+    const img = new Image();
+    img.src = '/dragon.png';
+    img.onload = () => {
+      if (!isDestroyed.current) {
+        dragonImgRef.current = img;
+        drawFrame(Math.round(currentFrameRef.current));
+      }
+    };
+  }, []);
 
   const [loadingState, setLoadingState] = useState<{
     loaded: number;
@@ -100,6 +113,11 @@ export const ScrollCanvas: React.FC<ScrollCanvasProps> = ({
 
     ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
+    let finalWidth = canvasWidth;
+    let finalHeight = canvasHeight;
+    let finalOffsetX = 0;
+    let finalOffsetY = 0;
+
     if (fit === 'cover') {
       const imgRatio = imgWidth / imgHeight;
       const canvasRatio = canvasWidth / canvasHeight;
@@ -117,10 +135,10 @@ export const ScrollCanvas: React.FC<ScrollCanvasProps> = ({
       }
 
       // Apply centered scaling factor
-      const finalWidth = drawWidth * scale;
-      const finalHeight = drawHeight * scale;
-      const finalOffsetX = offsetX + (drawWidth - finalWidth) / 2;
-      const finalOffsetY = offsetY + (drawHeight - finalHeight) / 2;
+      finalWidth = drawWidth * scale;
+      finalHeight = drawHeight * scale;
+      finalOffsetX = offsetX + (drawWidth - finalWidth) / 2;
+      finalOffsetY = offsetY + (drawHeight - finalHeight) / 2;
 
       ctx.drawImage(img, finalOffsetX, finalOffsetY, finalWidth, finalHeight);
     } else {
@@ -140,12 +158,24 @@ export const ScrollCanvas: React.FC<ScrollCanvasProps> = ({
       }
 
       // Apply centered scaling factor
-      const finalWidth = drawWidth * scale;
-      const finalHeight = drawHeight * scale;
-      const finalOffsetX = offsetX + (drawWidth - finalWidth) / 2;
-      const finalOffsetY = offsetY + (drawHeight - finalHeight) / 2;
+      finalWidth = drawWidth * scale;
+      finalHeight = drawHeight * scale;
+      finalOffsetX = offsetX + (drawWidth - finalWidth) / 2;
+      finalOffsetY = offsetY + (drawHeight - finalHeight) / 2;
 
       ctx.drawImage(img, finalOffsetX, finalOffsetY, finalWidth, finalHeight);
+    }
+
+    // Draw dragon logo over the Gemini watermark if loaded
+    if (dragonImgRef.current && dragonImgRef.current.complete) {
+      // Coordinates of the Gemini watermark in the original 16:9 frames:
+      // X = 90.3% of width, Y = 83.5% of height
+      const targetW = finalHeight * 0.085; // slightly larger than watermark to mask it perfectly
+      const targetH = targetW; // Square aspect ratio for logo
+      const targetX = finalOffsetX + (finalWidth * 0.903) - (targetW / 2);
+      const targetY = finalOffsetY + (finalHeight * 0.835) - (targetH / 2);
+
+      ctx.drawImage(dragonImgRef.current, targetX, targetY, targetW, targetH);
     }
   };
 

@@ -8,6 +8,7 @@ import { InquiryForm } from './components/InquiryForm';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const heroTrackRef = useRef<HTMLDivElement | null>(null);
@@ -587,7 +588,7 @@ function App() {
           </div>
         </footer>
       </div>
-
+      <Analytics />
     </div>
   );
 }
